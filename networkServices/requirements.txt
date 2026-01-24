@@ -1,0 +1,20 @@
+You are going to write a program that uses netstat to scan the ports and see which ones are being listened to. We could name this program something like scanport, but we're going to follow the Unix tradition of abbreviating random words and call it sport.
+
+Your program will run the netstat program. 
+
+The lines you are interested in are the ones that match the following pattern. Ignore all other lines.
+ - They should have exactly seven words, where a word is defined as a contiguous sequence of non-whitespace.
+ - The first word should be either “tcp” or “tcp6”.
+ - Both the Local address and Foreign address (i.e., fourth and fifth) fields should be of the format host:port. The host can contain any non-whitespace characters, but the port should contain only digits.
+
+
+If the State (i.e., sixth) field is LISTEN, then examine the Local address (i.e., fourth field) port number.
+ - If it is an ephemeral port, we will assume the process is just an application (user program). We just want to count how many of these we find.
+ - If it is not an ephemeral port, we will assume that the process is providing a service which we can identify by the port number. In this case, we also want to know if it is listening only to our machine, or to other machines as well.
+ -- If the host of the Local address (i.e., fourth field) is either 127.0.0.1 or ::1 then it is only listening to our machine, so we will call it an internal service.
+ -- If it is any other IP address, then it can be connected to over the network, so we will call it an external service.
+ - Either way, remember the port number so that you can report it.
+If the State field is anything other than LISTEN, then the port is in use: a connection is either being set up, established, or being shut down. Count how many of these you find.
+If the PID/Program name field is anything other than -, then this must be a process owned by you. We are going to assume that this could only happen for applications and ongoing connections; i.e., there will not be any services running with your id. Count how many listening applications are yours and how many in-use ports are yours.
+Note that processes may be listening to multiple IP addresses at the same port. (For example, the SSH server listening to port 22 on both an IPv4 address and an IPv6 address.) If this happens you should only count/list the port once per category: internal services, external services, applications. (Don't worry about duplicate ports as you're counting ongoing connections.)
+Your output should match the format of the above output exactly.

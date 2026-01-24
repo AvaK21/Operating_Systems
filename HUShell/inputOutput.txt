@@ -1,0 +1,128 @@
+Input
+---------------------------------
+pwd
+whoami
+ls hush.py
+echo Hello World
+echo Hope you are feeling fine
+
+Output
+---------------------------------
+HUSH> /usercode
+HUSH> zyuser
+HUSH> hush.py
+HUSH> Hello World
+HUSH> Hope you are feeling fine
+HUSH> 
+
+////////////////////////////////
+
+Input
+---------------------------------
+ls files
+mkdir f2
+cp files/hello.txt f2
+ls f2
+mv files/goodbye.py f2
+ls files
+ls f2
+pwd
+
+Output
+---------------------------------
+HUSH> goodbye.py
+hello.txt
+HUSH> HUSH> HUSH> hello.txt
+HUSH> HUSH> hello.txt
+HUSH> goodbye.py
+hello.txt
+HUSH> /usercode
+HUSH>
+
+////////////////////////////////
+
+Input
+---------------------------------
+echo it worked
+pwd
+
+Output
+---------------------------------
+HUSH> it worked
+HUSH> /usercode
+HUSH>
+
+////////////////////////////////
+
+Input
+---------------------------------
+echo hello
+pwd
+exit
+echo oops
+echo did not exit
+
+Output
+---------------------------------
+HUSH> hello
+HUSH> /usercode
+HUSH> 
+
+////////////////////////////////
+
+Input
+---------------------------------
+pwd
+cd files
+pwd
+ls
+mkdir bak
+cp hello.txt bak
+cd bak
+pwd
+ls
+cd ..
+pwd
+cd ..
+pwd
+cd .
+pwd
+
+Output
+---------------------------------
+HUSH> /usercode
+HUSH> HUSH> /usercode/files
+HUSH> goodbye.py
+hello.txt
+HUSH> HUSH> HUSH> HUSH> /usercode/files/bak
+HUSH> hello.txt
+HUSH> HUSH> /usercode/files
+HUSH> HUSH> /usercode
+HUSH> HUSH> /usercode
+HUSH> 
+
+////////////////////////////////
+
+Input
+---------------------------------
+ls files/*.txt
+echo */hello.txt
+ls hush.?y
+ls hush.p[xyz]
+mkdir bak
+cp files/* bak
+ls bak/[hq]*
+echo hello *.cpp
+
+Output
+---------------------------------
+HUSH> files/goodbye.txt
+files/hello.txt
+files/question.txt
+HUSH> files/hello.txt
+HUSH> hush.py
+HUSH> hush.py
+HUSH> HUSH> HUSH> bak/hello.txt
+bak/question.txt
+HUSH> hello *.cpp
+HUSH> 

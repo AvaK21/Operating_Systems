@@ -1,0 +1,185 @@
+Input
+------------------------------
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 127.0.0.1:27017         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:33060         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:32929         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:42653         0.0.0.0:*               LISTEN      109542/code-dc96b83
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:25              0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:40368         127.0.0.1:43241         ESTABLISHED -
+tcp        0     77 10.1.154.16:44540       3.224.48.167:9997       ESTABLISHED -
+tcp        0      0 127.0.0.1:36648         127.0.0.1:27017         ESTABLISHED -
+tcp        0      0 10.1.154.16:22          10.30.200.239:53782     ESTABLISHED -
+tcp        1      0 127.0.0.1:46734         127.0.0.1:8209          CLOSE_WAIT  -
+tcp        0      0 127.0.0.1:42653         127.0.0.1:42820         ESTABLISHED 109542/code-dc96b83
+tcp        0      0 10.1.154.16:37462       54.145.212.171:9997     ESTABLISHED -
+tcp        0      0 127.0.0.1:27017         127.0.0.1:36634         ESTABLISHED -
+tcp        0      0 10.1.154.16:44988       13.107.5.93:443         TIME_WAIT   -
+tcp        0      0 127.0.0.1:42219         127.0.0.1:60308         ESTABLISHED -
+tcp        0      1 10.1.154.16:22          93.185.73.178:36082     LAST_ACK    -
+tcp        0      0 10.1.154.16:22          99.56.90.225:59387      ESTABLISHED -
+tcp        0      0 127.0.0.1:60308         127.0.0.1:42219         ESTABLISHED -
+tcp6       0      0 :::22                   :::*                    LISTEN      -
+tcp6       0      0 :::25                   :::*                    LISTEN      -
+tcp6       0      0 :::80                   :::*                    LISTEN      -
+tcp6       0      0 :::443                  :::*                    LISTEN      -
+
+Output
+-------------------------------
+5 external services:
+- 22
+- 25
+- 53
+- 80
+- 443
+2 internal services:
+- 3306
+- 27017
+3
+ user programs listening (
+1
+ mine)
+13 ongoing connections (1 mine)
+
+////////////////////////////////////////////////////////
+
+Input
+------------------------------
+tcp        0      0 127.0.0.1:27017         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:25              0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN      -
+
+Output
+------------------------------
+4 external services:
+- 22
+- 25
+- 80
+- 443
+2 internal services:
+- 3306
+- 27017
+0 user programs listening
+0 ongoing connections
+
+////////////////////////////////////////////////////////
+
+Input
+------------------------------
+tcp        0      0 127.0.0.1:35653         127.0.0.1:43241         ESTABLISHED -
+tcp        0      0 10.1.154.16:44540       3.224.48.167:9997       ESTABLISHED -
+tcp        0      0 33.195.93.201:36648     64.39.153.88:27017      ESTABLISHED -
+tcp        0      0 10.1.154.16:22          10.30.200.239:53782     ESTABLISHED -
+
+Output
+------------------------------
+0 external services:
+0 internal services:
+0 user programs listening
+4 ongoing connections
+
+////////////////////////////////////////////////////////
+
+Input - test whitespace
+------------------------------
+tcp   0   0     127.0.0.1:36903   0.0.0.0:* LISTEN   25135/code-89de5a8d
+tcp  0 0      127.0.0.1:39929      0.0.0.0:* LISTEN -
+tcp     0  0   127.0.0.53:53  0.0.0.0:*    LISTEN  -
+tcp 0  0    0.0.0.0:25      0.0.0.0:*   LISTEN -
+tcp      0      0    0.0.0.0:22     0.0.0.0:*  LISTEN   -
+tcp      0  0   127.0.0.1:33407    0.0.0.0:*     LISTEN     -
+tcp    0  0    127.0.0.1:33060 0.0.0.0:*      LISTEN -
+tcp     0  0  127.0.0.1:42503   0.0.0.0:*      LISTEN -
+tcp   0    0   127.0.0.1:42315   0.0.0.0:*   LISTEN    100537/code-89de5a8
+tcp     0  0      127.0.0.1:42115  0.0.0.0:*  LISTEN    -
+tcp  0   0    127.0.0.1:43713     0.0.0.0:* LISTEN    -
+tcp 0    0  127.0.0.1:27017    0.0.0.0:*      LISTEN  -
+tcp     0      0   127.0.0.1:3306     0.0.0.0:*   LISTEN   -
+tcp   0 0  127.0.0.1:54958    127.0.0.1:43713      ESTABLISHED -
+tcp   1    0   127.0.0.1:53968    127.0.0.1:8209    CLOSE_WAIT   -
+tcp   0  0    127.0.0.1:45640  127.0.0.1:43713  ESTABLISHED -
+tcp    0 0      127.0.0.1:33978     127.0.0.1:42315 ESTABLISHED  -
+tcp      0     0   10.1.154.16:22     206.174.93.76:58074   ESTABLISHED   -
+tcp      0     0  127.0.0.1:59810   127.0.0.1:39929     ESTABLISHED     -
+tcp 0      0    10.1.154.16:22      10.30.208.238:59746    ESTABLISHED  -
+tcp     0     0  127.0.0.1:27017      127.0.0.1:45340    ESTABLISHED    -
+tcp   0   0  127.0.0.1:45372      127.0.0.1:27017      ESTABLISHED     -
+tcp  0     0 127.0.0.1:45482     127.0.0.1:42115 ESTABLISHED      -
+tcp   0   0      10.1.154.16:22     10.30.200.239:49368     ESTABLISHED   -
+tcp     0   0    10.1.154.16:22   10.30.200.239:49807  ESTABLISHED  -
+tcp     0 0    127.0.0.1:27017    127.0.0.1:45372     ESTABLISHED     -
+tcp    0   0    127.0.0.1:45368  127.0.0.1:27017    ESTABLISHED      -
+tcp      0    0 10.1.154.16:22   99.56.90.225:59887      ESTABLISHED -
+tcp 0 0    127.0.0.1:42115 127.0.0.1:45482  ESTABLISHED   -
+tcp     0     0   127.0.0.1:33407    127.0.0.1:50358  ESTABLISHED     -
+tcp     0 0  127.0.0.1:27017 127.0.0.1:45360      ESTABLISHED    -
+tcp   0   0      127.0.0.1:43713      127.0.0.1:45640     ESTABLISHED   -
+tcp      0      0      127.0.0.1:36903     127.0.0.1:38340 ESTABLISHED     25135/code-89de5a8d
+tcp  0  0 127.0.0.1:27017  127.0.0.1:45368 ESTABLISHED      -
+tcp 1    0      127.0.0.1:39584  127.0.0.1:8209     CLOSE_WAIT     -
+tcp      0     0   127.0.0.1:45346   127.0.0.1:27017  ESTABLISHED  -
+tcp      0    0    10.1.154.16:22      10.35.1.137:58029 ESTABLISHED     -
+tcp     0 0     127.0.0.1:39929  127.0.0.1:59810   ESTABLISHED      -
+tcp      0    0      127.0.0.1:43713      127.0.0.1:54958     ESTABLISHED   -
+tcp      0      0 127.0.0.1:27017    127.0.0.1:45346 ESTABLISHED    -
+tcp   0      0    127.0.0.1:55668    127.0.0.1:27017 ESTABLISHED  -
+tcp      0     0    127.0.0.1:50358    127.0.0.1:33407    ESTABLISHED  -
+tcp 0  0 127.0.0.1:38340    127.0.0.1:36903     ESTABLISHED    -
+tcp   0      0     127.0.0.1:45360     127.0.0.1:27017     ESTABLISHED      -
+tcp   0     137      127.0.0.1:42315      127.0.0.1:33978      ESTABLISHED  100537/code-89de5a8
+tcp   0 100   10.1.154.16:22     10.30.200.239:49887   ESTABLISHED  -
+tcp      0    0   10.1.154.16:50398  54.145.212.171:9997      ESTABLISHED   -
+tcp      0  0      127.0.0.1:45340    127.0.0.1:27017    ESTABLISHED      -
+tcp  0 0     10.1.154.16:22      99.56.90.225:59864      ESTABLISHED   -
+tcp   0   0  127.0.0.1:27017      127.0.0.1:55668      ESTABLISHED     -
+tcp6 0   0     :::25  :::*  LISTEN    -
+tcp6   0      0   :::22   :::*      LISTEN    -
+tcp6    0 0   :::80     :::*   LISTEN -
+tcp6   0     0      :::443   :::*     LISTEN      -
+tcp6 0     0      127.0.0.1:8209  :::*   LISTEN   -
+
+Output
+------------------------------
+5 external services:
+- 22
+- 25
+- 53
+- 80
+- 443
+3 internal services:
+- 3306
+- 8209
+- 27017
+8 user programs listening (2  mine)
+37 ongoing connections (2 mine)
+
+////////////////////////////////////////////////////////
+
+Input - Ignoring bad lines
+------------------------------
+This is a line you should definitely ignore
+tcp        0      0 127.0.0.1:33060         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
+who left this in here?
+tcp        0      0 somebody                nobody                  ESTABLISHED -
+tcpsych    0      0 0.0.0.0:443             0.0.0.0:*               LISTEN      -
+tcp                 0.0.0.0:25              0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:36648         127.0.0.1:27017         ESTABLISHED -
+That's all, folks!
+
+Output
+------------------------------
+1 external services:
+- 22
+1 internal services:
+- 3306
+1 user programs listening
+1 ongoing connections

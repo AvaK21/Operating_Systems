@@ -1,0 +1,20 @@
+Each line contains seven fields separated by colons. The fields are as follows.
+
+The user’s username, used to log in to the system.
+At one time, this was the user’s encrypted password. Because this is not a very secure place to put a password, this field is not used any longer; we simply use “x” as a placeholder.
+The user’s id: a unique positive integer that identifies the user. User ids that are less than 1000 are assumed to be system ids; i.e., users that are created to run system processes.
+The user’s group: a unique positive integer that identifies the primary group a user belongs to. (Group names are stored in the file /etc/group, along with any other groups a user belongs to.) Note that group ids must be unique among themselves, but not among user ids. In fact, many times a group will be created specifically for a user, and will use the same number as the user’s id.
+The user’s real name.
+The user’s home directory. When the user logs in, this is what directory they will initially be in.
+The user’s shell. When the user logs in, this shell will be run to allow them to interact with the system. Note that the /usr/sbin/nologin shell simply prints a message that this user is not allowed to log in and exits.
+
+Your assignment is to write a Python script that will report the first names of all users given the contents of its passwd file.
+
+Give your script a sh-bang line so that it can be run directly as a program. Assume the location of the Python interpreter is the same as on Taz.
+Your program should not read any files. Instead, it should just read data from the standard input (i.e., stdin). This allows your program to work with any input.
+You may assume that every line of the input is well-formed: it will not be blank, and it will contain six colons (:).
+Skip any accounts that have a user id < 1000.
+It is possible that some accounts may not have an associated name; i.e., the “real name” field could be blank. Skip these accounts.
+You are to count the first names only. The first name is the first “word” of the “real name” field; i.e., the first sequence of non-whitespace characters. (Hint: split on whitespace)
+The names should be listed using Title Case. All instances of the same spelling of a name should be counted as the same name.
+Remember that your program should read all of standard input. That means that, if you are running the program from the shell, you will need to press Ctrl-D to signal the end-of-file.

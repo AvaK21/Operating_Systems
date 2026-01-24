@@ -1,0 +1,293 @@
+Input
+-------------------------
+python3 sys.py -h
+
+Output
+-------------------------
+usage: svs.py [-h] [-r] [-v] [-l LIMIT] [path ...]
+
+Creates multiple versions of a file.
+
+positional arguments:
+  path               files/directories to make a new        
+                     version of
+
+options:
+  -h, --help         show this help message and exit        
+  -r, --recursive    recurse on any subdirectories
+                     encountered
+  -v, --verbose      report versions made and any
+                     omissions
+  -l, --limit LIMIT  limit number of versions stored to     
+                     LIMIT most recent
+
+Versions are stored in a subdirectory of the directory      
+that contains the file. The subdirectory is named
+".versions" and is created if it does not already exist.    
+Versions have the same name as the original file but with   
+the extension ".v" followed by the version number. New      
+versions of a file are created only if the last-modified    
+timestamp of the file is more recent than that of the last  
+backup.
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal
+-------------------------
+$ svs.py a.txt
+---
+$ ls -a
+.
+..
+.versions
+a.txt
+b.txt
+c.txt
+---
+$ ls .versions
+a.txt.v1
+---
+$ cat a.txt
+This is the contents of a.txt
+---
+$ cat .versions/a.txt.v1
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal
+-------------------------
+---
+$ svs.py *.txt
+---
+$ ls -a
+.
+..
+.versions
+a.txt
+b.cpp
+b.txt
+c.py
+c.txt
+---
+$ ls .versions
+a.txt.v1
+b.txt.v1
+c.txt.v1
+---
+$ cat .versions/a.txt.v1
+This is the contents of a.txt
+---
+$ cat .versions/b.txt.v1
+This is b.txt's contents
+---
+$ cat .versions/c.txt.v1
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal
+-------------------------
+---
+$ svs.py *.txt
+---
+$ ls -a
+.
+..
+.versions
+a.txt
+b.cpp
+b.txt
+c.py
+c.txt
+---
+$ ls .versions
+a.txt.v1
+b.txt.v1
+c.txt.v1
+---
+$ cat .versions/a.txt.v1
+This is the contents of a.txt
+---
+$ cat .versions/b.txt.v1
+This is b.txt's contents
+---
+$ cat .versions/c.txt.v1
+This is what's inside c.txt
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal - versions
+-------------------------
+$ svs.py *.txt
+$ svs.py *.txt
+$ svs.py *.txt
+$ svs.py *.txt
+---
+$ ls .versions
+a.txt.v1
+a.txt.v2
+b.txt.v1
+b.txt.v2
+b.txt.v3
+c.txt.v1
+c.txt.v2
+---
+$ cat .versions/a.txt.v1
+This is the contents of a.txt
+---
+$ cat .versions/a.txt.v2
+This is the contents of a.txt
+This is change 2
+---
+$ cat .versions/b.txt.v1
+This is b.txt's contents
+---
+$ cat .versions/b.txt.v2
+This is b.txt's contents
+This is change 1
+---
+$ cat .versions/b.txt.v3
+This is b.txt's contents
+This is change 1
+This is change 2
+---
+$ cat .versions/c.txt.v1
+This is what's inside c.txt
+---
+$ cat .versions/c.txt.v2
+This is what's inside c.txt
+This is change 1
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal - recursive
+-------------------------
+$ svs.py -r .
+---
+$ ls .versions
+a.txt.v1
+---
+$ ls sub1/.versions
+b.cpp.v1
+---
+$ ls sub1/sub2/.versions
+c.py.v1
+---
+$ cat .versions/a.txt.v1
+This is the contents of a.txt
+---
+$ cat sub1/.versions/b.cpp.v1
+This is b.cpp's contents
+---
+$ cat sub1/sub2/.versions/c.py.v1
+This is what's inside c.py
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal - verbose   (I did absolute paths)
+-------------------------
+
+$ svs.py -v .
+making version 1 of /usercode/test/a.txt
+---
+$ svs.py -vr .
+omitting unchanged /usercode/svs.py
+omitting unchanged /usercode/test/a.txt
+making version 1 of /usercode/test/sub1/b.cpp
+making version 1 of /usercode/test/sub1/sub2/c.py
+---
+$ svs.py -vr .
+omitting unchanged 
+/usercode/svs.py
+omitting unchanged /usercode/test/a.txt
+omitting unchanged /usercode/test/sub1/b.cpp
+omitting unchanged /usercode/test/sub1/sub2/c.py
+making version 1 of /usercode/test/sub1/d.txt
+making version 1 of /usercode/test/sub1/b.txt
+---
+$ svs.py -vr .
+omitting unchanged /usercode/svs.py
+omitting unchanged /usercode/test/a.txt
+omitting unchanged /usercode/test/sub1/b.cpp
+omitting unchanged /usercode/test/sub1/sub2/c.py
+omitting unchanged /usercode/test/sub1/d.txt
+omitting unchanged /usercode/test/sub1/b.txt
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal - working directory
+-------------------------
+$ svs.py
+---
+$ ls -a .versions
+.
+..
+a.txt.v1
+b.cpp.v1
+c.py.v1
+---
+$ ls -a sub1
+.
+..
+d.txt
+
+/////////////////////////////////////////////////////////
+
+Input/Output - interacting with a terminal - limit
+-------------------------
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v1
+---
+$ cat .versions/a.txt.v1
+This is version 1
+---
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v1
+a.txt.v2
+---
+$ cat .versions/a.txt.v2
+This is version 2
+---
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v1
+a.txt.v2
+a.txt.v3
+---
+$ cat .versions/a.txt.v3
+This is version 3
+---
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v2
+a.txt.v3
+a.txt.v4
+---
+$ cat .versions/a.txt.v4
+This is version 4
+---
+$ rm .versions/a.txt.v3
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v2
+a.txt.v4
+a.txt.v5
+---
+$ cat .versions/a.txt.v5
+This is version 5
+---
+$ svs.py -l 3 a.txt
+---
+$ ls .versions
+a.txt.v4
+a.txt.v5
+a.txt.v6
+---
+$ cat .versions/a.txt.v6
+This is version 6

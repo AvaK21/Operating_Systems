@@ -1,0 +1,34 @@
+Iterate over all paths provided on the command line. 
+ - If any paths provided on the command line do not exist, then print the message “prog: path: no such file or directory”
+ -- prog is the name of the script (filename only)
+ -- path is the path given
+If no paths are provided on the command line, then iterate over all entries in the current directory. (Note that this does not count as recursing on the directory; i.e., you do this even if the -r flag is not set.)
+ - When iterating over a directory, exclude any hidden files/directories (names that begin with a period).
+If a path is a directory, then...
+ - If the recursive flag was used, recursively iterate over all paths in the directory
+ - Otherwise, if the verbose flag was used, then print the message, “omitting directory path”
+ -- path is the path of the directory
+ - Otherwise, don't do anything
+If the path is a file, then...
+ - Create the .versions directory in the same directory as the file (if it does not already exist)
+ - Go through the files in the .versions directory looking for files named filename.vN
+ -- filename is the name of the file
+ -- N is one or more digits
+ -- Store all the Ns you find (as integers)
+ - If you found at least one N, then sort them numerically and find the largest one
+ -- This is the most recent version of the file
+ -- The next version number should be one more than the largest
+ - If you didn't find any Ns, the next version should be version 1
+ - If this is the first version of the file, or if the file has changed since its most recent version, then
+ -- Copy the file to filename.vM in the .versions subdirectory
+ --- filename is the name of the file
+ --- M is the new version number
+ -- Add the new version number to the end of the list of sorted Ns (so that it will still be in sorted order)
+ - If the verbose flag was used and
+ -- the file has not changed since its most recent version, then print the message, “omitting unchanged path”
+ --- path is the path of the file
+ -- a new version of the file was created, then print the message, "making version M of path"
+ --- M is the new version number
+ --- path is the path of the file
+- If you were given a limit (as a command line argument), and if the size of your list of versions is greater than the limit, then delete the version numbers from the front of the list until only limit remain.
+Note that you should not assume that the version numbers of a file will be sequential

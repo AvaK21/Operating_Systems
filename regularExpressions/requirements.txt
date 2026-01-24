@@ -1,0 +1,111 @@
+Problem 1: A Regular Expression representing a number
+
+The number may possibly contain a decimal point, although it may not 
+have a decimal point without another digit after it. 
+The number may have a minus sign in front; if it does, there may not be 
+any spaces between the minus and the start of the number. 
+
+Your regular expression should match:
+123
+4
+3.14159
+-1
+0.0
+-6.7
+Your regular expression should not match:
+
+.5
+7.
+-12.
+-.238
+1a2
+- 6
+-
+.
+
+/////////////////////////////////
+
+Problem 2: A Regular expression for an email address
+
+The general form of the email address should be user@host, where
+
+Both user and host contain only letters, digits, underscores, and periods.
+Neither user nor host begin with a period, end with a period, or have two periods in a row.
+The host has at least one period. The user does not have to have a period.
+(Hint: Think of the user and host as words separated by periods)
+Your regular expression should match:
+
+gfoust@harding.edu
+billy.bob.jorgenson.3823@big_bucks.from_home.on_the_phone.com
+EDNA_THE_GENIUS@gmail.com
+a@b.c
+Your regular expression should not match:
+
+big barney@gmail.com
+steve@free$4u.biz
+hello@world
+a..z@hotmail.com
+.fred@harding.edu
+suzy.@yahoo.com
+
+/////////////////////////////////
+
+Problem 3: A Regular expression for a date
+
+A date should consist of either a 1 or 2 digit month, a 1 or 2 digit day, 
+and a 2 or 4 digit year (in that order). These should be separated by one 
+of these characters: /, -, or .. It should be the same character both times. 
+(Hint: remember back references.)
+
+Your regular expression should match:
+7/4/2024
+10-28-1986
+06.01.15
+57/82/4123
+9.21.19
+
+Your regular expression should not match:
+1/2/345
+123-8-2341
+12.345.67
+11.22-33
+4/5.6
+1-2-34567
+
+/////////////////////////////////
+
+Problem 4: A Regular Expression searches a string for substring note="text"
+#My version does allow for a newline to be in the text
+Write a function that searches a string for the substring note="text", then returns what the text in quotes was.
+
+The text can consist of any characters except quotation marks. (Hint, use a negated character class; don't try to list every possible character.)
+There must not be a word-character immediately before the match; i.e., the substring must begin on a word break. (Remember there is a word-break indicator.)
+There may be zero or more spaces (but not new-lines) before and after the equal sign.
+Your code should not care about the context of the substring; e.g., don't try and determine if this is in an HTML tag, etc.
+If the substring is not found, return None (this is a special value that is built in to Python)
+
+Your code should find and return the following notes:
+
+<div note="menu">
+⇒ menu
+
+<em>note ="go to store; buy eggs; scramble"</em>
+⇒ go to store; buy eggs; scramble
+to give her some (note = "key idea") spaghetti
+⇒ key idea
+<a class="highlight" note= "next link - important!" href="next.html"/>
+⇒ next link - important!
+"<span note="*key ingredient*">lima beans</span>"
+⇒ *key ingredient*
+<section keynote="good"note="bad"footnote="ugly">
+⇒ bad
+note = "cannot span
+multiple lines"  # This one returns 'cannot span'
+
+Your function should return None for the following strings:
+
+note="not cool
+not e="hmmm"
+note=
+"nope"
+

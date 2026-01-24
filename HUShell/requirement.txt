@@ -1,0 +1,15 @@
+We are going to write our own shell, called the Harding University SHell, a.k.a. HUSH. This simple shell will allow the user to enter commands and will execute them.
+
+Running Another Program
+Although Python has several higher-level functions for executing processes, you must use fork and exec on this project! Using these functions will give you a clear idea of what is going on inside the operating system when one program creates a new process. Later on this semester we will look at some of the higher-level functions provided by Python that simplify this a little.
+
+The strategy for enabling your shell execute a second program, then, is as follows:
+
+The shell process forks (os.fork), creating a parent and a child
+The child process does the following:
+Calls exec (os.execvp), replacing itself with the new program
+If that works, it never returns, and the new program runs to completion
+If it fails, the child process prints an error message and exits
+Meanwhile, the parent process does the following:
+Waits (os.wait) for the child process to complete
+Once the child process has exited, the parent can resume execution

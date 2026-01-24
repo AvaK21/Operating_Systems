@@ -1,0 +1,105 @@
+Input
+------------------
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+dsteil:x:1000:1000:Dana Steil:/home/dsteil:/bin/bash
+fmccown:x:1001:1000:Frank McCown:/home/fmccown:/bin/bash
+gfoust:x:1002:1000:Gabriel Foust:/home/gfoust:/bin/bash
+hrfields:x:1003:1000:Hailey Fields:/home/hrfields:/bin/bash
+jblow:x:1100:1001:Joe Blow:/home/jblow:/bin/bash
+atucker:x:1101:1001:Alice Tucker:/home/atucker:/bin/bash
+ffurter:x:1102:1001:Frank Furter:/home/ffurter:/bin/bash
+sthompson:x:1103:1001:Susan Thompson:/home/sthompson:/bin/bash
+jrogers:x:1104:1001:Joe Rogers:/home/jrogers:/bin/bash
+
+^Z
+
+Output
+-----------------------
+Dana: 1
+Frank: 2
+Gabriel: 1
+Hailey: 1
+Joe: 2
+Alice: 1
+Susan: 1
+
+////////////////////////////////////////////
+Input
+-----------------------
+dsteil:x:1000:1000:Dana Steil:/home/dsteil:/bin/bash
+fmccown:x:1001:1000:Frank McCown:/home/fmccown:/bin/bash
+gfoust:x:1002:1000:Gabriel Foust:/home/gfoust:/bin/bash
+hrfields:x:1003:1000:Hailey Fields:/home/hrfields:/bin/bash
+^Z
+
+Output
+------------------------
+Dana: 1
+Frank: 1
+Gabriel: 1
+Hailey: 1
+
+///////////////////////////////////
+Input - Duplicates
+------------------------
+jblow:x:1010:101:Joe Blow:/home/jblow:/bin/bash
+jroe:x:1020:102:Jane Roe:/home/jroe:/bin/bash
+bhope:x:1030:103:Bob Hope:/home/bhope:/bin/ksh
+sbrown:x:2000:200:Steve Brown:/home/sbrown:/bin/bash
+jdoe:x:1040:104:John Doe:/home/jdoe:/bin/bash
+jsmith:x:1050:105:Joe Smith:/home/jsmith:/bin/bash
+sjones:x:1060:106:Sue Jones:/home/sjones:/bin/sh
+srosenberg:x:1070:107:Sue Rosenberg:/home/srosenberg:/bin/bash    
+broberts:x:1080:108:Bob Roberts:/home/broberts:/bin/bash
+jhenry:x:1090:109:John Henry:/home/jhenry:/bin/bash
+jhosaphat:x:1100:110:Joe Hosaphat:/home/weird:/bin/bash
+juary:x:1110:111:Jane Uary:/home/juary:/bin/bash
+btail:x:1120:112:Bob Tail:/home/btail:/bin/bash
+sdoo:x:1130:113:Sue Doo:/home/sdoo:/bin/bash
+jhopkins:x:1140:114:Johns Hopkins:/home/jhopkins:/bin/bash
+jcrosby:x:1150:115:Joe Crosby:/home/jcrosby:/bin/hush
+smee:x:1160:116:Sue Mee:/home/smee:/bin/bash
+mwhite:x:1170:117:Mary White:/home/mwhite:/bin/bash
+jjoe:x:1180:118:Joe Joe:/home/jjoe:/bin/bash
+^Z
+
+Output
+------------------------------
+Joe: 5
+Jane: 2
+Bob: 3
+Steve: 1
+John: 2
+Sue: 4
+Johns: 1
+Mary: 1
+
+//////////////////////////////////////////////////
+Input - Just the first names
+----------------------------
+jblow:x:1010:1001:Joe Blow:/home/jblow:/bin/bash
+jsmith:x:1020:1001:Joe:/home/jsmith:/bin/bash
+jwash:x:1030:1001:Joe Bob Washington:/home/jwash:/bin/bash
+anonymous:x:1040:1001::/home/anonymous:/bin/bash
+^Z
+
+Output
+----------------------------
+Joe: 3
+
+//////////////////////////////////////////////////////
+
+Input - Capitalization
+---------------------------
+jroe:x:1010:1001:Jane Roe:/home/jblow:/bin/bash
+jmoore:x:1020:1001:jane moore:/home/jmoore:/bin/bash
+jloud:x:1030:1001:JANE LOUD:/home/jloud:/bin/bash
+jbing:x:1040:1001:Jane Bing:/home/jbing:/bin/bash
+^Z
+
+Output
+---------------------------
+Jane: 4
